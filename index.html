@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Apni Tapri 5.3</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside>
+        <div class="brand">
+          <span class="brandIcon">☕</span>
+          <div><b>Apni Tapri</b><small>Digital Khata · v5.3</small></div>
+        </div>
+        <nav id="nav"></nav>
+        <div class="sidebarFoot">
+          <span class="dot"></span> Offline-first storage
+        </div>
+      </aside>
+      <main>
+        <header>
+          <div class="hero">
+            <span>YOUR SHOP, SIMPLIFIED</span>
+            <h1>Apni Tapri</h1>
+            <p>Digital Khata, Smart Dukaan</p>
+          </div>
+          <div class="heroActions">
+            <button id="bell" class="secondary">🔔 0</button
+            ><button id="lock" class="secondary">Lock</button>
+          </div>
+        </header>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <section id="dashboard">
+          <div class="heading">
+            <div>
+              <h2>Dashboard</h2>
+              <p>Sales and business performance</p>
+            </div>
+            <select id="period" aria-label="Dashboard period">
+              <option value="day">Daily</option>
+              <option value="week">Weekly</option>
+              <option value="month">Monthly</option>
+              <option value="year">Yearly</option>
+            </select>
+          </div>
+          <div id="metrics" class="metrics"></div>
+          <div class="panel">
+            <h3>Sales trend</h3>
+            <div id="chart"></div>
+            <div id="chartDays"></div>
+          </div>
+          <div class="panel">
+            <h3>Profit calculation</h3>
+            <p id="profitFormula"></p>
+            <small
+              >Stock purchases reduce cash, not profit. Stock Out is
+              consumed/sold cost. Staff cost is estimated accrual; repayments
+              are not sales.</small
+            >
+          </div>
+          <div class="panel">
+            <h3>Alerts</h3>
+            <div id="alerts"></div>
+          </div>
+        </section>
+        <section id="sale">
+          <div class="heading">
+            <div>
+              <h2>Daily Sales</h2>
+              <p>
+                Save full-day totals once. Update the same date to make
+                corrections.
+              </p>
+            </div>
+          </div>
+          <form id="saleForm" class="panel fields">
+            <label
+              >Date<input
+                name="date"
+                id="saleDate"
+                type="date"
+                required /></label
+            ><label
+              >Cash sales (₹)<input
+                name="cash"
+                type="number"
+                min="0"
+                step=".01"
+                value="0"
+                required /></label
+            ><label
+              >UPI sales (₹)<input
+                name="upi"
+                type="number"
+                min="0"
+                step=".01"
+                value="0"
+                required /></label
+            ><label
+              >Udhaar sales (₹)<input
+                name="credit"
+                inputmode="decimal"
+                value="0"
+                required /></label
+            ><button>Save / update day</button>
+            <div id="saleTotal" class="callout"></div>
+            <small class="full"
+              >Customer credits count once; the higher of entered udhaar and
+              linked customer credit is used. Enter the total udhaar for that
+              day, including allocated credits.</small
+            >
+          </form>
+          <div class="panel">
+            <h3>Sales history</h3>
+            <div id="daySalesHistory"></div>
+          </div>
+        </section>
+        <section id="customers">
+          <div class="heading">
+            <div>
+              <h2>Customer Khata</h2>
+              <p>Credit, payments and balance for each customer.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Add / update customer</h3>
+            <form id="customerForm" class="fields">
+              <label>Customer name<input name="name" required /></label
+              ><label
+                >WhatsApp number<input
+                  name="phone"
+                  type="tel"
+                  placeholder="+91…" /></label
+              ><label class="check"
+                ><input type="checkbox" name="consent" /> WhatsApp consent /
+                notifications</label
+              ><button>Save customer</button>
+            </form>
+            <div id="customerList"></div>
+          </div>
+          <div class="two">
+            <div class="panel">
+              <h3 class="green">Record credit</h3>
+              <form id="creditForm" class="fields">
+                <label
+                  >Customer<input
+                    name="customer"
+                    list="customerNames"
+                    required /></label
+                ><label
+                  >Amount (₹)<input
+                    name="amount"
+                    type="number"
+                    min=".01"
+                    step=".01"
+                    required /></label
+                ><button class="positive">Save credit</button>
+              </form>
+            </div>
+            <div class="panel">
+              <h3 class="red">Record repayment</h3>
+              <form id="repayForm" class="fields">
+                <label
+                  >Customer<input
+                    name="customer"
+                    list="customerNames"
+                    required /></label
+                ><label
+                  >Amount (₹)<input
+                    name="amount"
+                    type="number"
+                    min=".01"
+                    step=".01"
+                    required /></label
+                ><label
+                  >Received via<select name="pay">
+                    <option>Cash</option>
+                    <option>UPI</option>
+                  </select></label
+                ><button class="negative">Save repayment</button>
+              </form>
+            </div>
+          </div>
+          <datalist id="customerNames"></datalist>
+          <div class="panel">
+            <h3>Khata history</h3>
+            <div id="khataHistory"></div>
+          </div>
+        </section>
+        <section id="tea">
+          <div class="heading">
+            <div>
+              <h2>Tea Supply</h2>
+              <p>
+                Quick entry — repeated supplies automatically add to the daily
+                total.
+              </p>
+            </div>
+          </div>
+          <div class="panel">
+            <form id="teaForm" class="fields">
+              <label
+                >Customer and quantity<input
+                  name="quick"
+                  placeholder="Sohan 2"
+                  required /></label
+              ><label
+                >Price per chai (₹)<input
+                  name="rate"
+                  type="number"
+                  min="0"
+                  step=".01"
+                  value="10" /></label
+              ><label class="check"
+                ><input name="charge" type="checkbox" /> Add to customer
+                credit</label
+              ><button>Record tea supply</button
+              ><small class="full"
+                >Example: Sohan 2, then Sohan 3 = 5 chai. Untick credit if
+                already included in khata.</small
+              >
+            </form>
+            <div class="heading">
+              <h3>Supply summary</h3>
+              <input id="teaDate" aria-label="Supply date" type="date" />
+            </div>
+            <div id="teaTotals"></div>
+          </div>
+          <div class="panel">
+            <h3>Supply history</h3>
+            <div id="teaHistory"></div>
+          </div>
+        </section>
+        <section id="products">
+          <div class="heading">
+            <div>
+              <h2>Products &amp; Pricing</h2>
+              <p>Maintain cost, selling price and margin.</p>
+            </div>
+          </div>
+          <form id="productForm" class="panel fields">
+            <label>Product name<input name="item" required /></label
+            ><label
+              >Cost price (₹)<input
+                name="cost"
+                type="number"
+                min="0"
+                step=".01"
+                required /></label
+            ><label
+              >Selling price (₹)<input
+                name="price"
+                type="number"
+                min="0"
+                step=".01"
+                required /></label
+            ><button>Save product</button>
+          </form>
+          <div class="panel" id="productList"></div>
+        </section>
+        <section id="stock">
+          <div class="heading">
+            <div>
+              <h2>Stock In / Out</h2>
+              <p>Purchase, consumption and remaining inventory.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Add / update stock item</h3>
+            <form id="itemForm" class="fields">
+              <label>Item name<input name="item" required /></label
+              ><label
+                >Category<select
+                  name="category"
+                  id="stockCategories"
+                ></select></label
+              ><label>Brand<input name="brand" placeholder="Optional" /></label
+              ><label
+                >Unit<select name="unit">
+                  <option>Litre</option>
+                  <option>Kg</option>
+                  <option>Gram</option>
+                  <option>Ml</option>
+                  <option>Packet</option>
+                  <option>Piece</option>
+                  <option>Box</option>
+                </select></label
+              ><label
+                >Minimum stock<input
+                  name="minimum"
+                  type="number"
+                  step=".01"
+                  min="0"
+                  value="0"
+                  required /></label
+              ><button>Save item</button>
+            </form>
+            <form id="stockCategoryForm" class="fields">
+              <label>Stock category<input name="name" required /></label
+              ><button class="secondary">Add category</button>
+            </form>
+            <div id="stockCategoryList"></div>
+          </div>
+          <div class="panel">
+            <h3>Record movement</h3>
+            <form id="stockForm" class="fields">
+              <label
+                >Item<select
+                  name="item"
+                  id="stockNames"
+                  required
+                ></select></label
+              ><label
+                >Direction<select name="direction">
+                  <option>In</option>
+                  <option>Out</option>
+                </select></label
+              ><label
+                >Quantity<input
+                  name="qty"
+                  type="number"
+                  step=".01"
+                  min=".01"
+                  required /></label
+              ><label
+                >Unit price (₹)<input
+                  name="rate"
+                  type="number"
+                  step=".01"
+                  min="0"
+                  required /></label
+              ><label
+                >Payment<select name="pay">
+                  <option>Cash</option>
+                  <option>UPI</option>
+                </select></label
+              ><button>Save movement</button>
+              <div id="stockTotal" class="callout"></div>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Stock balance</h3>
+            <div id="stockList"></div>
+          </div>
+          <div class="panel">
+            <h3>Movement history</h3>
+            <div id="stockHistory"></div>
+          </div>
+        </section>
+        <section id="expenses">
+          <div class="heading">
+            <div>
+              <h2>Expenses</h2>
+              <p>Track daily and monthly expenses.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <form id="expenseForm" class="fields">
+              <label
+                >Category<select
+                  name="category"
+                  id="expenseCategories"
+                  required
+                ></select></label
+              ><label
+                >Period<select name="period">
+                  <option>Daily</option>
+                  <option>Monthly</option>
+                </select></label
+              ><label
+                >Amount (₹)<input
+                  name="amount"
+                  type="number"
+                  min=".01"
+                  step=".01"
+                  required /></label
+              ><label
+                >Payment<select name="pay">
+                  <option>Cash</option>
+                  <option>UPI</option>
+                </select></label
+              ><button>Save expense</button>
+            </form>
+            <form id="categoryForm" class="fields">
+              <label>New expense category<input name="name" required /></label
+              ><button class="secondary">Add category</button>
+            </form>
+            <div id="categoryList"></div>
+          </div>
+          <div class="panel">
+            <h3>Expense history</h3>
+            <div id="expenseHistory"></div>
+          </div>
+        </section>
+        <section id="staff">
+          <div class="heading">
+            <div>
+              <h2>Staff Management</h2>
+              <p>Salary, advances, due dates and carry-forward.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <form id="staffForm" class="fields">
+              <label>Employee name<input name="name" required /></label
+              ><label
+                >Salary type<select name="mode">
+                  <option>Monthly</option>
+                  <option>Daily wage</option>
+                </select></label
+              ><label
+                >Salary / wage (₹)<input
+                  name="rate"
+                  type="number"
+                  min=".01"
+                  step=".01"
+                  required /></label
+              ><label
+                >Due day (1–31)<input
+                  name="due"
+                  type="number"
+                  min="1"
+                  max="31"
+                  required /></label
+              ><label
+                >Start date<input name="start" type="date" required /></label
+              ><button>Add employee</button>
+            </form>
+            <small
+              >Daily wage is estimated for active calendar days. Rate changes
+              apply from the selected month.</small
+            >
+          </div>
+          <div class="panel">
+            <div class="heading">
+              <h3>Salary balances</h3>
+              <input id="salaryMonth" type="month" aria-label="Salary month" />
+            </div>
+            <div id="staffList"></div>
+            <form id="paymentForm" class="fields">
+              <label
+                >Employee<select
+                  name="name"
+                  id="staffNames"
+                  required
+                ></select></label
+              ><label
+                >Amount (₹)<input
+                  name="amount"
+                  type="number"
+                  step=".01"
+                  min=".01"
+                  required /></label
+              ><label
+                >Type<select name="kind">
+                  <option>Advance</option>
+                  <option>Salary</option>
+                </select></label
+              ><label
+                >Payment<select name="pay">
+                  <option>Cash</option>
+                  <option>UPI</option>
+                </select></label
+              ><button>Save payment</button>
+            </form>
+            <small
+              >Payment applies to the selected salary month. Choose a prior
+              month to pay carried balances.</small
+            >
+          </div>
+          <div class="panel">
+            <h3>Payment history</h3>
+            <div id="staffHistory"></div>
+          </div>
+        </section>
+        <section id="cash">
+          <div class="heading">
+            <div>
+              <h2>Cash Counter</h2>
+              <p>Expected balance and verification.</p>
+            </div>
+          </div>
+          <div id="cashMetrics" class="metrics"></div>
+          <div class="panel">
+            <form id="cashForm" class="fields">
+              <label
+                >Movement<select name="kind">
+                  <option>Cash in</option>
+                  <option>Cash out</option>
+                  <option>UPI in</option>
+                  <option>UPI out</option>
+                </select></label
+              ><label
+                >Amount (₹)<input
+                  name="amount"
+                  type="number"
+                  step=".01"
+                  min=".01"
+                  required /></label
+              ><button>Save movement</button>
+            </form>
+            <h3>Cash verification</h3>
+            <div class="fields">
+              <label
+                >Actual cash (₹)<input
+                  id="actualCash"
+                  type="number"
+                  min="0"
+                  step=".01" /></label
+              ><label
+                >Actual UPI (₹)<input
+                  id="actualUpi"
+                  type="number"
+                  min="0"
+                  step=".01"
+              /></label>
+            </div>
+            <div id="verification"></div>
+            <small
+              >Enter opening balance as Cash in / UPI in. UPI balance represents
+              tracked net UPI movements, not a bank statement.</small
+            >
+          </div>
+          <div class="panel">
+            <h3>Counter history</h3>
+            <div id="cashHistory"></div>
+          </div>
+        </section>
+        <section id="whatsapp">
+          <div class="heading">
+            <div>
+              <h2>WhatsApp Summary</h2>
+              <p>
+                Customer-specific daily summaries. Preview only — automatic
+                delivery not connected.
+              </p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="fields">
+              <label>Summary date<input id="summaryDate" type="date" /></label
+              ><label>Reminder time<input id="notifyTime" type="time" /></label
+              ><label
+                >Reminder day<select id="notifyDay">
+                  <option>Same day</option>
+                  <option>Next day</option>
+                </select></label
+              ><label
+                >Owner phone (optional)<input id="ownerPhone" type="tel"
+              /></label>
+            </div>
+            <small
+              >Reminder appears in the open app. Only customers with consent and
+              a valid phone appear below. No messages are sent by this
+              app.</small
+            >
+          </div>
+          <div id="messagePreview"></div>
+        </section>
+        <section id="history">
+          <div class="heading">
+            <div>
+              <h2>History</h2>
+              <p>Today, yesterday and older records.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="fields">
+              <label
+                >View<select id="historyPeriod">
+                  <option>Today</option>
+                  <option>Yesterday</option>
+                  <option>Older records</option>
+                </select></label
+              ><label id="oldDateWrap" hidden
+                >Older date<input id="oldDate" type="date"
+              /></label>
+            </div>
+            <div id="records"></div>
+          </div>
+          <div class="panel">
+            <h3>Google Sheets history</h3>
+            <p>
+              Keep older records available offline and sync their history to
+              your own Google Sheet when configured.
+            </p>
+            <form id="sheetForm" class="fields">
+              <label
+                >Apps Script web app URL<input
+                  name="url"
+                  id="sheetUrl"
+                  type="url"
+                  placeholder="https://script.google.com/.../exec" /></label
+              ><label
+                >Sync access key<input
+                  id="sheetToken"
+                  name="token"
+                  type="password"
+                  autocomplete="off" /></label
+              ><button>Save settings</button>
+            </form>
+            <button id="syncHistory" class="secondary">
+              Sync older history
+            </button>
+            <p id="syncStatus" role="status">Not connected</p>
+            <small
+              >Setup instructions are in README. The access key remains in
+              memory for this session. No CSV or JSON export.</small
+            >
+          </div>
+        </section>
+        <footer>
+          Apni Tapri v5.3 · Data saved in this browser · Keep this folder and
+          browser profile.
+        </footer>
+      </main>
+    </div>
+    <script src="js/model.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
